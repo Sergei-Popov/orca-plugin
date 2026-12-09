@@ -13,9 +13,9 @@
       },
       "releases": [
         {
-          "version": "0.1.3",
-          "commit": "2ba7fce6db86043a08eaea6c2cd657c75c3b3446",
-          "contentHash": "3d45415089f4ab7641711fe387c987a450641140f35bba3b02bd8021429dcb85",
+          "version": "0.2.0",
+          "commit": "a02702efdb2579584d73bebd3d6cd2152c716b6d",
+          "contentHash": "454edc6e037d81fa4283efee477f7efb039397f104a02307e0e3087cea42ec19",
           "execution": "sandboxed-ui",
           "minimumOrca": "1.4.248",
           "name": "API Spec Viewer",
@@ -101,6 +101,47 @@
               }
             ]
           },
+          "license": "MIT AND ISC",
+          "repository": "https://github.com/Sergei-Popov/orca-api-spec-viewer",
+          "changelog": "Added\n\n- **Brief for AI agent** (For agent toolbar dialog and one-click buttons on operations, tags,\n  components, problems, diff reviews and bug reports): generates compact, budget-capped Markdown\n  contracts with deduplicated TypeScript types, curl samples, source line numbers and pointers;\n  supports pinning multiple endpoints/schemas into a shared brief and exporting via clipboard or\n  orca.files.saveAs (.md).\n- **Live Contract Diff & Breaking Changes** (Diff toolbar view): automatically compares live\n  edits against the opened baseline (or any file chosen via **Compare with file…**) across OpenAPI\n  3.x, Swagger 2.0 and AsyncAPI 2/3, classifying breaking, compatible and informational changes\n  separately for request and response directions, with sidebar badges and agent review export.\n- **Interactive Payload Builder & Offline Validator**: generate Minimal (required-only), Full,\n  Edge (nulls and bounds), variant or document examples on operation and schema pages, paste real\n  JSON/JSONC payloads to validate offline with exact JSONPath mismatches, and copy or save an\n  actionable **Bug report for agent**.\n- **TypeScript & Zod code generation**: copy or save (.ts) generated TypeScript interfaces/types\n  and Zod schemas (with transitive $ref declarations and z.lazy recursion support) for\n  operations and component schemas.\n- **Review navigation & filters**: HTTP method dropdown and quick sidebar filter chips\n  (**Problems**, **Changed**, **Pinned**, **Deprecated**), per-item problem dots, diff badges and\n  inline page problem chips.\n\nFixed\n\n- Closed remaining validation gaps: default, example and examples are now checked against\n  enum, const and schema bounds; OpenAPI 3.1+ $ref siblings are validated against resolved\n  local targets for contradictory type, enum, bounds and values; links in\n  components.responses are checked for missing operationIds; AsyncAPI $ref entries in\n  components.securitySchemes are checked and counted as uses; OpenAPI 3.2 security require",
+          "updatedAt": "2026-12-09"
+        },
+        {
+          "version": "0.1.3",
+          "commit": "2ba7fce6db86043a08eaea6c2cd657c75c3b3446",
+          "contentHash": "3d45415089f4ab7641711fe387c987a450641140f35bba3b02bd8021429dcb85",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.248",
+          "name": "API Spec Viewer",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "API Spec Viewer",
+              "detail": ".openapi.yaml, .swagger.yaml, .asyncapi.yaml, .yaml, openapi.yaml, swagger.yaml, asyncapi.yaml"
+            },
+            {
+              "kind": "customEditors",
+              "name": "API Spec Viewer",
+              "detail": ".openapi.yml, .swagger.yml, .asyncapi.yml, .yml, openapi.yml, swagger.yml, asyncapi.yml"
+            },
+            {
+              "kind": "customEditors",
+              "name": "API Spec Viewer",
+              "detail": ".openapi.json, .swagger.json, .asyncapi.json, .json, .jsonc, openapi.json, swagger.json, asyncapi.json"
+            }
+          ],
+          "fileTypes": [
+            "yaml",
+            "yml",
+            "json",
+            "jsonc"
+          ],
+          "editorFileTypes": [
+            "yaml",
+            "yml",
+            "json",
+            "jsonc"
+          ],
           "license": "MIT AND ISC",
           "repository": "https://github.com/Sergei-Popov/orca-api-spec-viewer",
           "changelog": "Changed\n\n- Narrowed the default-open suffix/filename patterns to openapi, swagger and asyncapi across\n  .yaml, .yml and .json (keeping .yaml, .yml, .json and .jsonc in the view toggle for\n  Arazzo, Overlay and *.oas.* documents) to trim the combined contributes[].detail catalog\n  summary under 300 characters.",
@@ -215,7 +256,7 @@
           "updatedAt": "2026-11-15"
         }
       ],
-      "description": "Browse OpenAPI 3.x, Swagger 2.0, AsyncAPI 2/3, Arazzo and Overlay files in Orca's tabs: operations, schemas, code samples, search and problems. Opens openapi.yaml and *.openapi.json by itself. Independent; not affiliated with the OpenAPI Initiative, SmartBear or the AsyncAPI Initiative.",
+      "description": "Browse OpenAPI 3.x, Swagger 2.0, AsyncAPI 2/3, Arazzo and Overlay specs in Orca: AI-agent briefs, live breaking-change diff, offline JSON check, TS/Zod types, samples and lint. Independent; not affiliated with the OpenAPI Initiative, SmartBear or the AsyncAPI Initiative.",
       "categories": [
         "viewers",
         "developer"
