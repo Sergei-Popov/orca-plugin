@@ -43,3 +43,8 @@
 	url = https://github.com/Sergei-Popov/orca-test-results.git
 	branch = develop
 	ignore = all
+[submodule "plugins/terminal-backend"]
+	path = plugins/terminal-backend
+	url = https://github.com/Sergei-Popov/orca-terminal-backend.git
+	branch = develop
+	ignore = all
