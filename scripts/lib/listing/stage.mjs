@@ -308,7 +308,7 @@ export async function createStage({ pluginDir, browser, log = () => {} }) {
       if (opts.waitFor) await waitForText(page, opts.waitFor, timeout)
       for (const [i, act] of (opts.act ?? []).entries()) {
         try {
-          await runAct(page, act, timeout)
+          await runAct(page, act, timeout, pluginDir, rootReal)
         } catch (e) {
           throw new Error(`act ${i + 1} ${JSON.stringify(act)} failed: ${e.message.split('\n')[0]}`)
         }
@@ -383,8 +383,17 @@ async function byText(page, text, exact, nth = 0) {
  * One act. `orca plugin shot` vocabulary: click, drag, key; stage additions: dblclick, clickText,
  * clickLabel (both with `offset`), select, fill, hover, type, wheel, wait, waitForText, waitForNoText.
  */
-export async function runAct(page, a, timeout = 60_000) {
+export async function runAct(page, a, timeout = 60_000, pluginDir = '', rootReal = '') {
   const mods = (a.modifiers ?? []).map((m) => MODIFIER[m.toLowerCase()] ?? m)
+  if (a.chooseFile !== undefined) {
+    const abs = path.resolve(pluginDir, String(a.file))
+    const real = fs.realpathSync(abs)
+    if (rootReal && !real.startsWith(rootReal + path.sep)) throw new Error(`chooseFile path escapes plugin folder: ${a.file}`)
+    const trigger = await byLabel(page, a.chooseFile)
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser', { timeout }), trigger.click({ timeout })])
+    await chooser.setFiles(real)
+    return
+  }
   if (a.click) await page.mouse.click(a.click[0], a.click[1])
   else if (a.dblclick) await page.mouse.dblclick(a.dblclick[0], a.dblclick[1])
   else if (a.drag) {

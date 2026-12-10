@@ -179,6 +179,7 @@ Each act is followed by a 150 ms pause. Coordinates are CSS px of the stage view
 | offset (with clickText or clickLabel) | `{"clickText": "shelf", "offset": [-10, 0]}` clicks 10 CSS px left of the matched element's left edge, at its mid-height: a chevron or icon beside a label that has no text or label of its own. |
 | select | `{"select": "<aria-label>", "option": "<label>"}`. Matches the option by label, then by prefix, then by value. **A native `<select>` popup is never captured**, so an image only ever shows a select closed, with its value. |
 | fill | `{"fill": "<aria-label>", "value": "…"}`. On range and number inputs it sets the value and fires `input` and `change`, which is what a drag ends with. |
+| chooseFile | `{"chooseFile": "<aria-label>", "file": ".orca/listing/samples/base.yaml"}`. Clicks the button matching `<aria-label>` or `title` and feeds the local file (must stay inside the plugin folder) to the resulting file chooser. |
 | hover, type, wheel | `{"hover": [x, y]}`, `{"type": "text"}`, `{"wheel": [x, y, dy]}` |
 | wait | `{"wait": ms}`, `{"waitForText": "…"}`, `{"waitForNoText": "…"}` |
 
