@@ -71,7 +71,14 @@ if compgen -G "$dir/src/*.test.*" >/dev/null || compgen -G "$dir/**/*.test.*" >/
 fi
 if [[ -f "$dir/tsconfig.json" ]]; then
   "$ORCA" plugin types "$dir" --json >/dev/null
-  (cd "$dir" && npx -y -p typescript@5.9.3 tsc -p .) || die "type check failed"
+  if grep -q '"node"' "$dir/tsconfig.json"; then
+    # Workers that import node: modules list "node" in types; @types/node comes from npx too.
+    (cd "$dir" && npx -y -p typescript@5.9.3 -p @types/node@22.20.5 -- sh -c '
+      types_dir=$(dirname "$(dirname "$(command -v tsc)")")/@types
+      tsc -p . --typeRoots "./.orca/types,$types_dir"') || die "type check failed"
+  else
+    (cd "$dir" && npx -y -p typescript@5.9.3 tsc -p .) || die "type check failed"
+  fi
 fi
 "$ORCA" plugin check "$dir" --json >/dev/null || die "orca plugin check failed"
 

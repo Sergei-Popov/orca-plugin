@@ -1459,6 +1459,140 @@
       ]
     },
     {
+      "id": "sergei-popov.terminal-backend",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/Sergei-Popov/orca-terminal-backend.git",
+        "ref": "main"
+      },
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "b2b9be613ad6c84ca7f3901421b6b1128a5be787",
+          "contentHash": "c899d6fa59c600237a3c3c51672a8c1f9a2a9c4d57c141bed47a725a61f6ac5c",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.248",
+          "name": "Terminal Backend",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Terminal Backend"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Run Terminals in Rex"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Run Terminals in tmux"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Use Orca's Built-in Terminal"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Switch Between Rex and Orca"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Set Up Default Shell"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Show Status"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Open Rex"
+            },
+            {
+              "kind": "commands",
+              "name": "Terminal Backend: Close Rex Terminals Left by Closed Panes"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.created"
+            },
+            {
+              "kind": "hooks",
+              "name": "agent.launch.before"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "Rex"
+            }
+          ],
+          "capabilities": [
+            "settings:own",
+            "workspace:read"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/sergei-popov.terminal-backend/images/icon.png",
+              "alt": "Terminal Backend",
+              "sha256": "596468e494f811bcffa8b4aa73daf2d7dfc5b80a7707c05f8e55ecac03335800",
+              "width": 256,
+              "height": 256
+            },
+            "cover": {
+              "path": "assets/sergei-popov.terminal-backend/images/cover.png",
+              "alt": "Agents started in Orca run in Rex. The panel shows Ready, with Rex, Agent terminals and Close it too chosen.",
+              "sha256": "c26026e4e96d4b5bb494c164159c2de22ea18443d756e9b83133ff5136ed426e",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/sergei-popov.terminal-backend/images/shot-1-setup-checklist.png",
+                "alt": "Rex 1.0.1 and its server are ready; the next step gives the launcher path to enter as Orca's Custom shell.",
+                "sha256": "d0db05d9c9f676e6192e626783df20719544c1a84236f1b9103d2f5ce8f4624c",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/sergei-popov.terminal-backend/images/shot-2-tmux-to-rex.png",
+                "alt": "The tmux section of the guide: remove the orca-… tmux sessions, and skip tmux auto-attach in ~/.zshrc inside Rex.",
+                "sha256": "8c0099c77330fd695819ba60eba271c4a96f4274d4464fb8d4e74d2be9704c43",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/sergei-popov.terminal-backend/images/shot-3-tmux-commands.png",
+                "alt": "A table maps tmux commands such as tmux ls and kill-session to rex ls and rex kill, plus a Ctrl+B prefix for Rex.",
+                "sha256": "a7cca1b2816dc5c236c0de00c29198474b0ef8cdeaf922aafb2acbae098ad32b",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/sergei-popov.terminal-backend/images/shot-4-missing-rex.png",
+                "alt": "Without Rex, the checklist says Install Rex and offers Get Rex, above the launcher path for Orca's shell setting.",
+                "sha256": "1d1abe1d85ea7d99096d759835aea07962864d985a83f7c7b8c62c7dc5033d31",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/sergei-popov.terminal-backend/images/shot-5-tmux-light.png",
+                "alt": "Choose tmux instead: /opt/homebrew/bin/tmux is found and agents run in tmux. Shown in Orca's light theme.",
+                "sha256": "4d513c2a3454854006e5f0ebd88a0a60a80fa1274cb11bd666d1b82731d60acd",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT",
+          "repository": "https://github.com/Sergei-Popov/orca-terminal-backend",
+          "changelog": "Added\n\n- A **Terminal Backend** panel in the right sidebar: the backend settings, a setup checklist with\n  this computer's state (Rex or tmux found, Rex server, Orca's default shell) and a guide to moving\n  from tmux to Rex, in English and Russian.\n- A full setup guide in [docs/setup.md](docs/setup.md) and [docs/setup.ru.md](docs/setup.ru.md).\n- debug.log in the runtime folder turns on the bridge's log.\n- Setting **Terminal backend**: Rex, tmux or Orca's built-in terminal, with a status bar item to switch.\n- Agents Orca starts in local workspaces run in a Rex terminal (or a tmux session) and are shown in\n  their Orca pane; Orca keeps their agent status.\n- Launchers for zsh, bash and fish to set as Orca's default shell, so every new terminal can run in\n  the backend (setting **Run in the backend**: All terminals).\n- Closing an Orca terminal closes its Rex terminal too, or keeps it running (setting **When an Orca\n  terminal closes**); reopening the same pane reattaches.\n- Finds the Rex server through rex server status (macOS and Linux paths alike) and starts it\n  when a terminal needs it; a Rex too old for the plugin, a missing backend or Windows leave\n  terminals in Orca, and the status bar item says why.\n- With the launcher as Orca's default shell, every agent pane (new, or resumed after a restart)\n  runs in the backend, even with **Run in the backend** set to agent terminals; the status bar\n  says whether Orca uses the launcher.\n- Commands to switch the backend, set up the default shell, show status, open Rex and close Rex\n  terminals left by closed panes.",
+          "updatedAt": "2026-12-10"
+        }
+      ],
+      "description": "Runs Orca's terminals and agents in Rex or tmux instead of Orca's own terminal process. They keep running on their own, Rex for Mac and iPhone can open the same terminal, and Orca still shows agent status. Pick the backend in Settings. Independent; not affiliated with Superlogical or tmux.",
+      "categories": [
+        "developer",
+        "terminal"
+      ]
+    },
+    {
       "id": "sergei-popov.test-results",
       "source": {
         "kind": "git",
