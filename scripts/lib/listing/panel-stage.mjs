@@ -43,7 +43,11 @@ function replayFiles() {
 function runScenario({ root }, pluginDir, manifest, { panel, scenario, theme, act = [] }) {
   const contribution = manifest.contributes?.panels?.find((p) => p.id === panel && p.ui === 'components')
   if (!contribution) throw new Error(`no ui: "components" panel with id "${panel}" in orca-plugin.json`)
-  const { pluginCheckFixturePath } = require(path.join(root, 'out/cli/plugin-authoring/plugin-panel-check.js'))
+  // Orca 1.4.267 moved the CLI's authoring modules from out/cli/plugin-authoring to out/cli/plugins/authoring.
+  const checkModule = ['out/cli/plugins/authoring/plugin-panel-check.js', 'out/cli/plugin-authoring/plugin-panel-check.js']
+    .map((file) => path.join(root, file)).find((file) => fs.existsSync(file))
+  if (!checkModule) throw new Error(`Orca's plugin-panel-check module is missing under ${root}/out/cli`)
+  const { pluginCheckFixturePath } = require(checkModule)
   const fixture = pluginCheckFixturePath(pluginDir, contribution.entry)
   if (!fixture) throw new Error(`${contribution.entry} has no .check.ts scenario file`)
   let acts = []
